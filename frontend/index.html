@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer - Intelligent Task Prioritization</title>
+    <meta name="description" content="Intelligently prioritize your tasks based on urgency, importance, effort, and dependencies using AI-powered analysis">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1>Smart Task Analyzer</h1>
+            <p>Intelligently prioritize your tasks based on urgency, importance, effort, and dependencies</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <div class="grid">
+            <!-- Left Column: Task Input -->
+            <aside class="task-input-section">
+                <div class="card">
+                    <h2>Add Tasks</h2>
+                    
+                    <!-- Single Task Form -->
+                    <form id="taskForm" class="task-form">
+                        <div class="form-group">
+                            <label for="title">Task Title</label>
+                            <input type="text" id="title" required placeholder="e.g., Fix login bug">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="due_date">Due Date</label>
+                            <input type="date" id="due_date" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="estimated_hours">Effort (hours)</label>
+                                <input type="number" id="estimated_hours" min="0.5" step="0.5" required placeholder="3">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="importance">Importance (1-10)</label>
+                                <input type="number" id="importance" min="1" max="10" required placeholder="8">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dependencies">Dependencies (comma-separated IDs)</label>
+                            <input type="text" id="dependencies" placeholder="e.g., task-1, task-2">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Task
+                        </button>
+                    </form>
+
+                    <!-- Bulk Import -->
+                    <div class="bulk-import">
+                        <details>
+                            <summary>Or import tasks (JSON)</summary>
+                            <textarea id="bulkInput" placeholder='[{"title":"Fix bug","due_date":"2025-12-01","estimated_hours":3,"importance":8,"dependencies":[]}]'></textarea>
+                            <button type="button" class="btn btn-secondary" onclick="importBulk()">Import Tasks</button>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Task Counter -->
+                <div id="taskCounter" class="card task-counter hidden">
+                    <div class="counter-content">
+                        <div>
+                            <div class="counter-number">0</div>
+                            <div class="counter-label">Total Tasks</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="clearAllTasks()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Strategy & Results -->
+            <section class="results-section">
+                <!-- Strategy Selection -->
+                <div class="card">
+                    <h2>Select Strategy</h2>
+                    <p class="card-description">Choose how you want to prioritize your tasks</p>
+                    
+                    <div class="strategy-grid" id="strategyButtons">
+                        <button class="strategy-btn active" data-strategy="smart" onclick="selectStrategy('smart')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+                            </svg>
+                            <div class="strategy-label">Smart Balance</div>
+                            <div class="strategy-description">Balanced approach considering all factors</div>
+                        </button>
+
+                        <button class="strategy-btn" data-strategy="fastest" onclick="selectStrategy('fastest')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <div class="strategy-label">Fastest Wins</div>
+                            <div class="strategy-description">Prioritize low-effort quick wins</div>
+                        </button>
+
+                        <button class="strategy-btn" data-strategy="high_impact" onclick="selectStrategy('high_impact')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                            <div class="strategy-label">High Impact</div>
+                            <div class="strategy-description">Focus on importance over everything</div>
+                        </button>
+
+                        <button class="strategy-btn" data-strategy="deadline" onclick="selectStrategy('deadline')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <div class="strategy-label">Deadline Driven</div>
+                            <div class="strategy-description">Sort by due date urgency</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <button id="analyzeBtn" class="btn btn-large btn-analyze" onclick="analyzeTasks()" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                        <polyline points="17 6 23 6 23 12"></polyline>
+                    </svg>
+                    Analyze Tasks
+                </button>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing your tasks...</p>
+                </div>
+
+                <!-- Suggestions Panel -->
+                <div id="suggestionsPanel" class="card suggestions-panel hidden">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                        Top Recommendations
+                    </h3>
+                    <div id="suggestionsList"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-display hidden">
+            <hr class="separator">
+            <div class="results-header">
+                <div class="results-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                    <h2>Prioritized Tasks</h2>
+                    <span id="taskCount" class="task-count"></span>
+                </div>
+            </div>
+            <div id="taskList" class="task-list"></div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
