@@ -1,33 +1,27 @@
-# Python
+# Python / virtualenv
+venv/
+.env
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .Python
-env/
-venv/
-venv*/
-ENV/
-.build/
-dist/
-*.egg-info/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDEs
-.vscode/
-.idea/
 
 # Django
 *.sqlite3
 /staticfiles/
-media/
+/media/
 
-# Node
+# IDEs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node / build
 node_modules/
+dist/
+build/
 
 # Logs
 *.log
-
