@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+venv*/
+ENV/
+.build/
+dist/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Django
+*.sqlite3
+/staticfiles/
+media/
+
+# Node
+node_modules/
+
+# Logs
+*.log
+
